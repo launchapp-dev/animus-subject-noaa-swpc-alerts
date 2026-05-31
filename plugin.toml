@@ -1,0 +1,54 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-noaa-swpc-alerts"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "NOAA SWPC alerts, watches, and warnings subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-noaa-swpc-alerts"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "noaa.swpc.alert/list",
+  "noaa.swpc.alert/get",
+  "noaa.swpc.alert/schema",
+  "health/check",
+]
+subject_kinds = ["noaa.swpc.alert"]
+
+[[env]]
+key = "NOAA_SWPC_ALERTS_URL"
+description = "Optional NOAA SWPC alerts JSON URL. Defaults to https://services.swpc.noaa.gov/products/alerts.json."
+required = false
+
+[[env]]
+key = "NOAA_SWPC_PRODUCT_ID"
+description = "Optional product_id filter such as K04A or K04W."
+required = false
+
+[[env]]
+key = "NOAA_SWPC_MESSAGE_CODE"
+description = "Optional bulletin message code filter such as ALTK04 or WARK04."
+required = false
+
+[[env]]
+key = "NOAA_SWPC_SEVERITY"
+description = "Optional message type filter such as alert, warning, watch, summary, cancelled, or message."
+required = false
+
+[[env]]
+key = "NOAA_SWPC_QUERY"
+description = "Optional local text query applied to bulletin metadata and message text."
+required = false
+
+[[env]]
+key = "NOAA_SWPC_LIMIT"
+description = "Optional list page size from 1 to 500. Defaults to 100."
+required = false
